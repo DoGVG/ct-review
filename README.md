@@ -2,6 +2,9 @@
 
 把《计算思维导论-题库.pdf》做成了可以直接刷题的网页：按章节、按题型练习，答完立刻判对错，自动记住学到哪，还带错题本、收藏、统计和模拟考试。纯静态站点，无后端、无构建依赖。
 
+**在线地址：<https://dogvg.github.io/ct-review/>** —— 手机、电脑浏览器直接打开即可（已部署在 GitHub Pages）。
+仓库：<https://github.com/DoGVG/ct-review>（公开仓库，题库 PDF 也在其中）。
+
 ## 题库概况
 
 | 项目 | 数量 |
@@ -83,13 +86,24 @@ python -m http.server 8080
 
 ## 部署到网上（手机随时访问）
 
+已经部署好了，日常只需更新：
+
+```powershell
+# 改完题库 / 样式后，同步到 _deploy 并推送到 GitHub Pages
+powershell -ExecutionPolicy Bypass -File tools/deploy.ps1
+```
+
+GitHub Pages 会在 1 分钟内自动重建，地址不变：<https://dogvg.github.io/ct-review/>。
+
+如果以后想换地方部署：
+
 1. **Netlify Drop（最快）**：<https://app.netlify.com/drop> 拖入 `review-site` 文件夹 → 得到 `https://xxx.netlify.app`。
 2. **GitHub Pages**：推到 GitHub → Settings → Pages → 分支根目录。
 3. **Vercel / Cloudflare Pages**：Framework 选 Other，输出目录填 `review-site`。
 
 > 只用单文件版：`python tools/build_single.py`，把 `dist/` 整个文件夹上传即可（`index.html` + `assets/source.pdf`）。
 
-`assets/source.pdf` 会随站点一起公开，图题跳转靠它。如果不想公开原 PDF，删掉它即可，只影响「原题图 / 页码」链接。
+`assets/source.pdf` 会随站点一起公开，图题跳转靠它。如果不想公开原 PDF，删掉它即可，只影响「原题图 / 页码」链接。GitHub 免费账号的 Pages 只能用于公开仓库；要私有托管需要 Pro，或改用 Netlify（可设访问密码）。
 
 ## 数据存储
 
