@@ -147,6 +147,8 @@
       no: raw.no != null ? Number(raw.no) : questions.length + 1,
       page: raw.page || 0,
       figure: !!raw.figure,
+      figs: Array.isArray(raw.figs) ? raw.figs : [],
+      figureMissing: !!raw.figureMissing,
     };
     questions.push(q);
     QMAP.set(id, q);
@@ -669,12 +671,22 @@
     return `<a class="tag tag-pdf" href="${esc(meta.pdf)}#page=${q.page}" target="_blank" rel="noopener">${icon('image')} 原题图 · 第 ${q.page} 页</a>`;
   }
 
+  // 题目插图直接内嵌显示（从原 PDF 中提取，随站点发布）
+  function figureHTML(q) {
+    if (!q) return '';
+    if (!q.figs || !q.figs.length) {
+      return q.figureMissing
+        ? '<div class="q-fignote">原 PDF 中没有找到本题的插图（源文件此处缺图）</div>'
+        : '';
+    }
+    return '<div class="q-figs">' + q.figs.map((src) =>
+      `<a class="q-fig" href="${esc(src)}" target="_blank" rel="noopener" title="点击查看大图"><img src="${esc(src)}" alt="题图" loading="lazy" /></a>`
+    ).join('') + '</div>';
+  }
+
   function explainHTML(q) {
     if (q.explanation) {
       return `<div class="explain"><div class="explain-title">解析</div><div class="explain-body">${rich(q.explanation)}</div></div>`;
-    }
-    if (q.figure) {
-      return `<div class="explain"><div class="explain-title">提示</div><div class="explain-body muted">题库只提供答案，本题涉及插图，请对照原题图作答（点上方「原题图」）。</div></div>`;
     }
     return '';
   }
@@ -737,6 +749,7 @@
           ${pageLink(q)}
         </div>
         <div class="q-stem">${nl2br(q.stem)}</div>
+        ${figureHTML(q)}
         ${optionsHTML(q, { sel: a ? a.sel : [], answered })}
         ${answered ? feedbackHTML(q, a) : ''}
       </div>
@@ -944,6 +957,7 @@
           ${pageLink(q)}
         </div>
         <div class="q-stem">${nl2br(q.stem)}</div>
+        ${figureHTML(q)}
         ${optionsHTML(q, { sel: a ? a.sel : [], answered: false, act: 'examOpt' })}
         ${q.type === 'multiple' ? '<p class="muted small" style="margin-top:12px">多选题：选出全部正确项，少选、多选均不得分。</p>' : ''}
       </div>
@@ -1055,6 +1069,7 @@
           ${pageLink(q)}
         </div>
         <div class="q-stem">${nl2br(q.stem)}</div>
+        ${figureHTML(q)}
         ${optionsHTML(q, { sel: a.sel || [], answered: true, act: 'none' })}
         ${feedbackHTML(q, { sel: a.sel || [], ok })}
       </div>
@@ -1306,6 +1321,7 @@
         </div>
         <div class="modal-body">
           <div class="q-stem" style="font-size:15.5px">${nl2br(q.stem)}</div>
+          ${figureHTML(q)}
           ${figureLink(q)}
           ${q.figure ? '' : pageLink(q)}
           ${optionsHTML(q, { sel: hasAns ? p.last : [], answered: true, act: 'none' })}
