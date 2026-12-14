@@ -699,8 +699,8 @@
       ${!ok ? `<div class="ans-line">
         <span>你的答案：</span>
         ${sel.length ? sel.map((k) => `<span class="chip ${correct.indexOf(k) < 0 ? 'miss' : ''}">${esc(q.type === 'judge' ? optionText(q, k) : k)}</span>`).join('') : '<span class="muted">未作答</span>'}
-        ${missed.length ? `<span style="margin-left:8px">漏选</span>${missed.map((k) => `<span class="chip">${esc(q.type === 'judge' ? optionText(q, k) : k)}</span>`).join('')}` : ''}
-        ${extra.length ? `<span style="margin-left:8px">多选</span>${extra.map((k) => `<span class="chip miss">${esc(q.type === 'judge' ? optionText(q, k) : k)}</span>`).join('')}` : ''}
+        ${q.type === 'multiple' && missed.length ? `<span style="margin-left:8px">漏选</span>${missed.map((k) => `<span class="chip">${esc(k)}</span>`).join('')}` : ''}
+        ${q.type === 'multiple' && extra.length ? `<span style="margin-left:8px">多选</span>${extra.map((k) => `<span class="chip miss">${esc(k)}</span>`).join('')}` : ''}
       </div>` : ''}
       ${explainHTML(q)}`;
   }
