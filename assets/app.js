@@ -674,7 +674,7 @@
       return `<div class="explain"><div class="explain-title">解析</div><div class="explain-body">${rich(q.explanation)}</div></div>`;
     }
     if (q.figure) {
-      return `<div class="explain"><div class="explain-title">提示</div><div class="explain-body muted">题库只提供答案，本题涉及插图，请对照原题图作答（点上方「本题有图」）。</div></div>`;
+      return `<div class="explain"><div class="explain-title">提示</div><div class="explain-body muted">题库只提供答案，本题涉及插图，请对照原题图作答（点上方「原题图」）。</div></div>`;
     }
     return '';
   }
