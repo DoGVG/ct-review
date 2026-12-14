@@ -149,6 +149,7 @@
       figure: !!raw.figure,
       figs: Array.isArray(raw.figs) ? raw.figs : [],
       figureMissing: !!raw.figureMissing,
+      figNote: raw.figNote ? String(raw.figNote) : '',
     };
     questions.push(q);
     QMAP.set(id, q);
@@ -681,7 +682,7 @@
     }
     return '<div class="q-figs">' + q.figs.map((src) =>
       `<a class="q-fig" href="${esc(src)}" target="_blank" rel="noopener" title="点击查看大图"><img src="${esc(src)}" alt="题图" loading="lazy" /></a>`
-    ).join('') + '</div>';
+    ).join('') + '</div>' + (q.figNote ? `<div class="q-fignote">${esc(q.figNote)}</div>` : '');
   }
 
   function explainHTML(q) {
